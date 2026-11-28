@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TalcoMusimix</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05060f">
+<style>
+:root{--a:#00e5ff;--b:#ff2d95;--bg:#05060f;--p:#0e1124;--t:#e8ecff}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 10% 0,#12204a,transparent 45%),radial-gradient(circle at 95% 8%,#3a0f3d,transparent 40%),var(--bg);color:var(--t);font:15px system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 12px calc(20px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4px}
+h1{font-size:clamp(24px,6vw,36px);font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+main{max-width:1000px;margin:auto}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.deck{background:linear-gradient(160deg,var(--p),#080a18);border:1px solid var(--c);border-radius:20px;padding:14px;text-align:center;box-shadow:0 0 24px color-mix(in srgb,var(--c) 25%,transparent)}
+.deck h2{color:var(--c);font-size:14px;letter-spacing:3px;margin-bottom:10px}
+.vinyl{position:relative;width:min(100%,210px);aspect-ratio:1;margin:auto;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 30px var(--c);background:radial-gradient(circle,var(--c) 0 14%,#111 15% 17%,transparent 18%),repeating-radial-gradient(#0b0b12 0 3px,#1d1d2b 4px 5px);animation:spin 1.8s linear infinite;animation-play-state:paused}
+.vinyl::after{content:"";position:absolute;top:5%;left:calc(50% - 2px);width:4px;height:24%;background:var(--c);border-radius:2px}
+.playing .vinyl{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title{margin:10px 0 6px;font-weight:700;min-height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+select,input[type=number]{width:100%;background:#000;color:var(--t);border:1px solid #334;border-radius:8px;padding:6px}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.btn{background:transparent;border:1px solid var(--c,var(--a));color:var(--c,var(--a));border-radius:12px;padding:9px 12px;font-weight:700;cursor:pointer}
+.btn.big{background:var(--c);color:#000;font-size:18px;min-width:56px}.btn.on{background:var(--c);color:#000}
+input[type=range]{width:100%;accent-color:var(--c,#fff)}small{opacity:.7}
+.xfade{display:flex;gap:10px;align-items:center;margin:16px 0}
+canvas{width:100%;height:80px;display:block;border-radius:12px;background:#000}
+details{background:var(--p);border:1px solid #243058;border-radius:14px;margin:12px 0}
+summary{font-weight:900;letter-spacing:1px;padding:14px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:0 14px 14px}
+.panel{border:1px solid var(--c);border-radius:14px;padding:12px}.panel h3{color:var(--c);margin-bottom:8px}
+.sl{display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.sl b{font-weight:800}.sl output{text-align:right;opacity:.8}.help{padding:0 14px 14px;line-height:1.7}
+kbd{background:#222;border:1px solid #555;border-radius:4px;padding:1px 6px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{filter:drop-shadow(0 0 14px #00e5ff88);border-radius:14px}
+.install{background:linear-gradient(90deg,var(--a),var(--b));color:#05060f;border:0;border-radius:14px;padding:11px 18px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 0 20px #ff2d9566;animation:pulse 2.2s ease-in-out infinite}
+.install[hidden]{display:none}@keyframes pulse{50%{box-shadow:0 0 30px #00e5ffaa}}
+</style></head><body>
+<header><div class="brand"><img src="icon.svg" alt="logo TalcoMusimix" width="52" height="52"><h1>TalcoMusimix</h1></div><button id="inst" class="install">⬇ Installer l'app</button></header>
+<main>
+<div class="decks" id="decks"></div>
+<div class="xfade"><b style="color:var(--a)">A</b><input type="range" id="xf" data-p="xf" min="0" max="100" value="50"><b style="color:var(--b)">B</b></div>
+<canvas id="sp"></canvas>
+<details><summary>🎚 MIXAGE — EQ, filtre, pitch, boucles, cues</summary><div class="grid2" id="adv"></div></details>
+<details><summary>✨ EFFETS &amp; MASTER</summary><div class="grid2"><div class="panel" style="--c:#39ff14"><h3>Global</h3>
+<label class="sl"><b>Master</b><input type="range" data-p="mv" min="0" max="100" value="80"><output>80</output></label>
+<label class="sl"><b>Echo</b><input type="range" data-p="echo" min="0" max="100" value="0"><output>0</output></label></div></div></details>
+<details><summary>⌨ RACCOURCIS &amp; AIDE</summary><div class="help"><kbd>Q</kbd> Play A · <kbd>W</kbd> Play B · <kbd>←</kbd><kbd>→</kbd> Crossfader<br>Boucles : bouton = nombre de temps (réglez le BPM du titre). CUE : clic = poser / revenir, double-clic = effacer.<br>Les pistes locales ne quittent pas votre appareil.</div></details>
+</main>
+<script>
+const $=(s)=>document.querySelector(s),fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const D={a:{c:'#00e5ff',n:'A'},b:{c:'#ff2d95',n:'B'}};let ac,master,an,echoG,xv=.5;
+const deckHTML=k=>`<section class="deck" id="d${k}" style="--c:${D[k].c}"><h2>DECK ${D[k].n}</h2><div class="vinyl"></div><div class="title" id="t${k}">Aucune piste</div><select id="s${k}"></select>
+<div class="row"><label class="btn">📂 Choisir<input type="file" accept="audio/*" multiple hidden id="f${k}"></label><button class="btn big" id="p${k}">▶</button></div>
+<input type="range" data-p="seek" data-k="${k}" id="k${k}" min="0" max="1000" value="0"><small id="m${k}">0:00 / 0:00</small></section>`;
+const sl=(k,p,l,mn,mx,v,st=1)=>`<label class="sl"><b>${l}</b><input type="range" data-k="${k}" data-p="${p}" min="${mn}" max="${mx}" value="${v}" step="${st}"><output>${v}</output></label>`;
+const adv=k=>`<div class="panel" style="--c:${D[k].c}"><h3>Deck ${D[k].n}</h3>${sl(k,'vol','Volume',0,150,100)}${sl(k,'hi','Aigus dB',-12,12,0)}${sl(k,'mi','Médiums dB',-12,12,0)}${sl(k,'lo','Graves dB',-12,12,0)}${sl(k,'fl','Filtre LP ⟷ HP',-100,100,0)}${sl(k,'pitch','Pitch %',-8,8,0,.1)}
+<label class="sl"><b>Key lock</b><input type="checkbox" data-k="${k}" data-p="kl" checked></label>
+<div class="row"><b>BPM</b><input type="number" id="bpm${k}" value="120" min="60" max="200" style="width:72px">${[1,2,4,8].map(n=>`<button class="btn" data-loop="${n}" data-k="${k}">${n}</button>`).join('')}<button class="btn" data-loop="0" data-k="${k}">EXIT</button></div>
+<div class="row">${[0,1,2,3].map(i=>`<button class="btn" data-cue="${i}" data-k="${k}">CUE ${i+1}</button>`).join('')}</div></div>`;
+$('#decks').innerHTML=Object.keys(D).map(deckHTML).join('');$('#adv').innerHTML=Object.keys(D).map(adv).join('');
+const biq=(t,f)=>{const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;return b};
+function init(){if(ac)return;ac=new AudioContext();master=ac.createGain();master.gain.value=.8;an=ac.createAnalyser();an.fftSize=256;
+ const dl=ac.createDelay(1),fb=ac.createGain();dl.delayTime.value=.3;fb.gain.value=.4;echoG=ac.createGain();echoG.gain.value=0;
+ master.connect(an);an.connect(ac.destination);master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(echoG);echoG.connect(an);
+ for(const k in D){const d=D[k];d.lo=biq('lowshelf',200);d.mi=biq('peaking',1000);d.hi=biq('highshelf',4000);d.fl=biq('allpass',1000);d.g=ac.createGain();d.cf=ac.createGain();
+  ac.createMediaElementSource(d.el).connect(d.lo).connect(d.mi).connect(d.hi).connect(d.fl).connect(d.g).connect(d.cf).connect(master)}xf()}
+const xf=()=>{if(!ac)return;D.a.cf.gain.value=Math.cos(xv*Math.PI/2);D.b.cf.gain.value=Math.sin(xv*Math.PI/2)};
+function filt(d,v){if(v==0){d.fl.type='allpass';return}if(v<0){d.fl.type='lowpass';d.fl.frequency.value=20000*Math.pow(.01,-v/100)}else{d.fl.type='highpass';d.fl.frequency.value=20*Math.pow(250,v/100)}}
+function refresh(k){const d=D[k],s=$('#s'+k);s.replaceChildren(...d.q.map((x,i)=>new Option(x.n,i)));s.value=d.i??0}
+function load(k,i){const d=D[k];d.i=i;d.el.src=d.q[i].u;$('#t'+k).textContent=d.q[i].n;$('#s'+k).value=i;d.cues=[];d.loop=null;document.querySelectorAll(`[data-k=${k}]`).forEach(b=>b.classList.remove('on'))}
+function add(k,list){const d=D[k];list.forEach(f=>d.q.push({n:f.n||f.name.replace(/\.[^.]+$/,''),u:f.u||URL.createObjectURL(f)}));refresh(k);if(d.i==null)load(k,0)}
+function toggle(k){const d=D[k];if(!d.q.length)return;init();ac.resume();d.el.paused?d.el.play():d.el.pause()}
+for(const k in D){const d=D[k];d.q=[];d.cues=[];d.loop=null;d.el=new Audio();d.el.preservesPitch=true;
+ $('#f'+k).onchange=e=>add(k,[...e.target.files]);$('#s'+k).onchange=e=>load(k,+e.target.value);$('#p'+k).onclick=()=>toggle(k);
+ d.el.onplay=()=>{$('#d'+k).classList.add('playing');$('#p'+k).textContent='⏸'};
+ d.el.onpause=()=>{$('#d'+k).classList.remove('playing');$('#p'+k).textContent='▶'};
+ d.el.onended=()=>{if(d.i+1<d.q.length){load(k,d.i+1);toggle(k)}}}
+document.addEventListener('pointerdown',init,{once:true});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k,p=t.dataset.p;if(!p)return;const d=D[k],v=+t.value;
+ if(p=='seek'){if(d.el.duration)d.el.currentTime=v/1000*d.el.duration;return}
+ if(p=='xf'){xv=v/100;xf();return}
+ if(p=='mv'){master&&(master.gain.value=v/100)}else if(p=='echo'){echoG&&(echoG.gain.value=v/100)}
+ else if(p=='kl'){d.el.preservesPitch=t.checked;return}
+ else if(p=='pitch'){d.el.playbackRate=1+v/100}
+ else if(ac){if(p=='vol')d.g.gain.value=v/100;else if(p=='fl')filt(d,v);else d[p].gain.value=v}
+ if(t.nextElementSibling)t.nextElementSibling.textContent=v});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-loop],[data-cue]');if(!t)return;const k=t.dataset.k,d=D[k];
+ if(t.dataset.loop!==undefined){const n=+t.dataset.loop,c=d.el.currentTime;d.loop=n?{s:c,e:c+n*60/$('#bpm'+k).value}:null;
+  t.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',!!n&&b===t))}
+ else{const i=+t.dataset.cue;if(d.cues[i]==null){d.cues[i]=d.el.currentTime;t.classList.add('on')}else d.el.currentTime=d.cues[i]}});
+document.addEventListener('dblclick',e=>{const t=e.target.closest('[data-cue]');if(t){D[t.dataset.k].cues[+t.dataset.cue]=null;t.classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.target.tagName=='SELECT'||e.target.type=='number')return;const x=$('#xf');
+ if(e.code=='KeyQ')toggle('a');else if(e.code=='KeyW')toggle('b');
+ else if(e.code=='ArrowLeft'||e.code=='ArrowRight'){e.preventDefault();x.value=+x.value+(e.code=='ArrowLeft'?-5:5);x.dispatchEvent(new Event('input',{bubbles:true}))}});
+const cv=$('#sp'),cx=cv.getContext('2d');
+function draw(){if(!an)return;const w=cv.width=cv.clientWidth,h=cv.height=80,u=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(u);cx.clearRect(0,0,w,h);const bw=w/u.length;
+ u.forEach((v,i)=>{cx.fillStyle=`hsl(${180+i/u.length*160},100%,55%)`;cx.fillRect(i*bw,h-v/255*h,bw-1,v/255*h)})}
+(function tick(){for(const k in D){const el=D[k].el,d=D[k];if(d.loop&&el.currentTime>=d.loop.e)el.currentTime=d.loop.s;
+ $('#k'+k).value=el.duration?el.currentTime/el.duration*1000:0;$('#m'+k).textContent=fmt(el.currentTime)+' / '+fmt(el.duration)}draw();requestAnimationFrame(tick)})();
+fetch('/api/tracks').then(r=>r.json()).then(l=>l.forEach(n=>['a','b'].forEach(k=>add(k,[{n:'🗂 '+n,u:'music/'+encodeURIComponent(n)}])))).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#inst').hidden=true;
+$('#inst').onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null}else alert('Installation : menu du navigateur → « Ajouter à l\'écran d\'accueil » / « Installer l\'application » (iPhone : bouton Partager → Sur l\'écran d\'accueil).')};
+addEventListener('appinstalled',()=>$('#inst').hidden=true);
+</script></body></html>
