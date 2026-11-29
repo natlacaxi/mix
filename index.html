@@ -67,6 +67,9 @@ canvas{width:100%;height:80px;display:block;border-radius:14px;background:#0006}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#000d;border:1px solid var(--a);border-radius:14px;padding:10px 18px;transition:.3s;z-index:30}#toast.on{transform:translate(-50%,0)}
 dialog{margin:auto;max-width:340px;background:#10142b;color:var(--t);border:1px solid #ffffff2a;border-radius:20px;padding:20px}dialog::backdrop{background:#000a}dialog p{margin:10px 0;color:var(--m);line-height:1.6}
 @media(max-width:560px){.decks{gap:8px}.deck{padding:10px}.play{width:50px;height:50px}body:not(.c-off) .deck{padding:6px}body:not(.c-off) .title{font-size:11px}body:not(.c-off) .play{width:40px;height:40px;font-size:15px}body:not(.c-off) .tr3{gap:6px}}
+html{overscroll-behavior:none}button,input,label,summary,.drop{touch-action:manipulation}
+@media(max-width:900px){.glass,.top{backdrop-filter:none}.glass{background:linear-gradient(160deg,#171c38,#0d1126)}body::before{animation:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body class="c-off">
 <header class="top"><div class="brand"><img src="icon.svg" alt="TalcoMusimix" width="44" height="44"><h1>TalcoMusimix</h1></div>
 <div class="acts"><button class="ico" id="fold" title="Tout replier / déplier" aria-label="Tout replier">⌃</button><button id="inst" class="install">⬇ Installer</button></div></header>
@@ -174,10 +177,18 @@ $('#c3').onclick=()=>{const off=document.body.classList.toggle('c-off');$('#c3')
 function fillR(t){t.style.setProperty('--p',(t.value-t.min)/(t.max-t.min)*100+'%')}
 document.querySelectorAll('input[type=range]').forEach(fillR);
 $('#fold').onclick=()=>{const ds=[...document.querySelectorAll('details.sec')],o=ds.some(x=>x.open);ds.forEach(x=>x.open=!o);$('#fold').classList.toggle('closed',o)};
-(function tick(){requestAnimationFrame(tick);try{for(const k in D){const d=D[k],el=d.el;if(d.loop&&el.currentTime>=d.loop.e)el.currentTime=d.loop.s;
- const pr=el.duration?el.currentTime/el.duration:0,sk=$('#k'+k);sk.value=pr*1000;fillR(sk);$('#d'+k).style.setProperty('--pr',pr*100+'%');$('#m'+k).textContent=fmt(el.currentTime)+' / '+fmt(el.duration)}draw();drawCmp();autoStep()}catch(e){}})();
+let fr=0;(function tick(){requestAnimationFrame(tick);try{for(const k in D){const d=D[k],el=d.el;if(d.loop&&el.currentTime>=d.loop.e)el.currentTime=d.loop.s;
+ const pr=el.duration?el.currentTime/el.duration:0,sk=$('#k'+k);sk.value=pr*1000;fillR(sk);$('#d'+k).style.setProperty('--pr',pr*100+'%');$('#m'+k).textContent=fmt(el.currentTime)+' / '+fmt(el.duration)}if(cv.offsetParent)draw();if(!(fr++%3)&&cc.offsetParent)drawCmp();autoStep()}catch(e){}})();
 loadLib();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('offline',()=>toast('Hors-ligne — tout fonctionne ✔'));addEventListener('online',()=>toast('Connexion rétablie'));
+if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(()=>{try{if(!localStorage.getItem('tm-off')){localStorage.setItem('tm-off',1);toast('✔ Prêt hors-ligne : l\'app démarre sans connexion')}}catch(e){}});
+let wl;async function wake(){try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function meta(k){const t=D[k].t;if(!('mediaSession' in navigator)||!t)return;const ms=navigator.mediaSession;
+ ms.metadata=new MediaMetadata({title:t.name,artist:'TalcoMusimix · Deck '+D[k].n,artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
+ ms.setActionHandler('play',()=>D[k].el.play());ms.setActionHandler('pause',()=>D[k].el.pause());ms.setActionHandler('nexttrack',()=>step(k,1));ms.setActionHandler('previoustrack',()=>step(k,-1))}
+for(const k in D)D[k].el.addEventListener('play',()=>{wake();meta(k)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Object.values(D).some(d=>!d.el.paused))wake()});
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#inst').hidden=true;
 $('#inst').onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null}else{const h=$('#how');h.showModal?h.showModal():alert('Menu du navigateur → Installer l\'application / Sur l\'écran d\'accueil')}};
