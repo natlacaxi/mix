@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.svg" width="120" alt="TalcoMusimix"></p>
+
 # TalcoMusimix
 Web/PWA : `index.html` (+ `sw.js`, `manifest.webmanifest`, icônes) · Serveur : `python3 server.py`
 Bureau : `desktop/` (Electron) · Android : `android/` (Kotlin) · iOS : `ios/` (Swift) · Outil BPM : `bpm.c`

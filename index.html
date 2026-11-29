@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TalcoMusimix</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05060f">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#05060f">
 <meta property="og:title" content="TalcoMusimix"><meta property="og:image" content="icon-512.png">
 <style>
 :root{--a:#00e5ff;--b:#ff2d95;--g:#39ff14;--bg:#070912;--t:#eef1ff;--m:#8d94b8;--r:20px}
@@ -70,6 +70,9 @@ dialog{margin:auto;max-width:340px;background:#10142b;color:var(--t);border:1px 
 html{overscroll-behavior:none}button,input,label,summary,.drop{touch-action:manipulation}
 @media(max-width:900px){.glass,.top{backdrop-filter:none}.glass{background:linear-gradient(160deg,#171c38,#0d1126)}body::before{animation:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.zb{margin:12px 0}.zh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.zh b{width:26px;height:26px;border-radius:8px;background:var(--c);color:#04060c;display:grid;place-items:center}.zh .btn{padding:5px 9px;font-size:12px}.nud{margin-left:auto;display:flex;gap:4px}
+.zc{height:96px;touch-action:none;cursor:grab;background:#0008}ul.tips{padding:0 16px 16px 34px;line-height:1.65;color:var(--m)}.tips b{color:var(--t)}.tips li{margin:7px 0}
 </style></head><body class="c-off">
 <header class="top"><div class="brand"><img src="icon.svg" alt="TalcoMusimix" width="44" height="44"><h1>TalcoMusimix</h1></div>
 <div class="acts"><button class="ico" id="fold" title="Tout replier / déplier" aria-label="Tout replier">⌃</button><button id="inst" class="install">⬇ Installer</button></div></header>
@@ -81,14 +84,26 @@ html{overscroll-behavior:none}button,input,label,summary,.drop{touch-action:mani
 <label class="drop" id="drop">📂 Importer jusqu'à 100 sons — ou glisse-les ici<input type="file" accept="audio/*" multiple hidden id="imp"></label>
 <div class="lib" id="lib"></div></div></details>
 <details class="glass sec" open><summary>Courbes</summary><div class="body"><div class="row"><button class="pill" id="cmode">Superposer</button></div><canvas id="cmp"></canvas></div></details>
+<details class="glass sec" open><summary>Zoom &amp; boucles</summary><div class="body"><div class="row spread"><span class="mini-l">Zoom de la courbe</span><div class="row" style="margin:0"><button class="pill" data-zm="-1">−</button><output id="zv">10 s</output><button class="pill" data-zm="1">＋</button></div></div><div id="zooms"></div></div></details>
 <details class="glass sec"><summary>Spectre</summary><div class="body"><canvas id="sp"></canvas></div></details>
 <details class="glass sec"><summary>Mixage</summary><div class="grid2" id="adv"></div></details>
 <details class="glass sec"><summary>Effets &amp; master</summary><div class="grid2"><div class="panel" style="--c:#39ff14"><h3>GLOBAL</h3>
 <label class="sl"><b>Master</b><input type="range" data-p="mv" min="0" max="100" value="80"><output>80</output></label>
 <label class="sl"><b>Echo</b><input type="range" data-p="echo" min="0" max="100" value="0"><output>0</output></label></div></div></details>
 <details class="glass sec"><summary>Raccourcis</summary><div class="help"><kbd>Q</kbd> Play A · <kbd>W</kbd> Play B · <kbd>E</kbd> Play C · <kbd>←</kbd><kbd>→</kbd> Crossfader<br>Boucles : nombre de temps (règle le BPM). CUE : clic = poser / revenir, double-clic = effacer.<br>Tes sons restent dans ce navigateur, rien n'est envoyé en ligne.</div></details>
+<details class="glass sec"><summary>Conseils de DJ</summary><ul class="tips">
+<li><b>Caler la grille :</b> mets la tête de lecture pile sur le premier temps fort (zoom max, boutons −10 / +10 ms), appuie sur GRILLE et règle le BPM du titre. IN / OUT et les boucles se calent alors sur les temps.</li>
+<li><b>Cue précis :</b> mets en pause, zoome au maximum, glisse l'onde jusqu'au début du son, puis CUE. En lecture, CUE te ramène au point exact.</li>
+<li><b>Boucles :</b> IN puis OUT sur la courbe, ou 1 / 2 / 4 / 8 temps dans Mixage. ½ et ×2 changent la longueur, EXIT sort de la boucle. Une boucle de 4 ou 8 temps laisse le temps de préparer le morceau suivant.</li>
+<li><b>Enchaîner :</b> lance l'autre deck à bas volume, cale les BPM avec le pitch (6 % max), baisse les graves du morceau entrant, puis glisse le crossfader sur 8 à 16 temps.</li>
+<li><b>Graves :</b> jamais deux lignes de basse en même temps. Baisse les graves de l'un avant de monter ceux de l'autre.</li>
+<li><b>Niveaux :</b> garde le master sous 90 % et évite la saturation. Baisse le deck le plus fort plutôt que de monter l'autre.</li>
+<li><b>Key lock :</b> laisse-le activé pour changer le pitch sans changer la tonalité.</li>
+<li><b>Mode auto :</b> un fondu de 8 à 12 s donne des enchaînements propres ; « Aléatoire » varie l'ambiance.</li>
+<li><b>Bibliothèque :</b> nomme tes fichiers « Artiste - Titre » et importe par lots (100 max).</li>
+<li><b>Sans connexion :</b> installe l'app une fois avec Internet, ensuite tout marche hors-ligne, sons importés compris.</li></ul></details>
 </main><div id="toast"></div>
-<dialog id="how"><h3>Installer TalcoMusimix</h3><p><b>Android (Chrome)</b> : menu ⋮ puis « Installer l'application ».<br><b>iPad / iPhone (Safari)</b> : Partager puis « Sur l'écran d'accueil ».<br>Il faut ouvrir le vrai lien du site (https), pas le fichier téléchargé.</p><button class="pill" onclick="this.closest('dialog').close()">OK</button></dialog>
+<dialog id="how"><img src="icon.svg" alt="" width="56" height="56" style="border-radius:14px;margin-bottom:8px"><h3>Installer TalcoMusimix</h3><p><b>Android (Chrome)</b> : menu ⋮ puis « Installer l'application ».<br><b>iPad / iPhone (Safari)</b> : Partager puis « Sur l'écran d'accueil ».<br>Il faut ouvrir le vrai lien du site (https), pas le fichier téléchargé.</p><button class="pill" onclick="this.closest('dialog').close()">OK</button></dialog>
 <script>
 const $=s=>document.querySelector(s),fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00',esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const D={a:{c:'#00e5ff',n:'A'},b:{c:'#ff2d95',n:'B'},c:{c:'#39ff14',n:'C'}},MAX=100,auto={on:false,fade:8,shuffle:false,cur:'a',pend:0,t:0};let ac,master,an,echoG,xv=.5,lib=[];
@@ -112,7 +127,7 @@ function init(){if(ac)return;ac=new AudioContext();master=ac.createGain();master
   ac.createMediaElementSource(d.el).connect(d.lo).connect(d.mi).connect(d.hi).connect(d.fl).connect(d.g).connect(d.cf).connect(master)}xf()}
 const xf=()=>{if(!ac)return;D.a.cf.gain.value=Math.cos(xv*Math.PI/2);D.b.cf.gain.value=Math.sin(xv*Math.PI/2);D.c.cf.gain.value=1};
 function filt(d,v){if(v==0){d.fl.type='allpass';return}if(v<0){d.fl.type='lowpass';d.fl.frequency.value=20000*Math.pow(.01,-v/100)}else{d.fl.type='highpass';d.fl.frequency.value=20*Math.pow(250,v/100)}}
-function load(k,id){const d=D[k],t=lib.find(x=>String(x.id)==String(id));if(!t)return;d.t=t;d.el.src=t.url;d.pk=null;init();peaks(t).then(x=>{if(d.t===t)d.pk=x});$('#t'+k).textContent=t.name;d.cues=[];d.loop=null;document.querySelectorAll(`.btn.on[data-k=${k}]`).forEach(b=>b.classList.remove('on'))}
+function load(k,id){const d=D[k],t=lib.find(x=>String(x.id)==String(id));if(!t)return;d.t=t;d.el.src=t.url;d.pk=null;init();peaks(t).then(x=>{if(d.t===t)d.pk=x});$('#t'+k).textContent=t.name;d.cues=[];d.loop=null;d.cue=null;d.lin=null;d.grid=null;document.querySelectorAll(`.btn.on[data-k=${k}]`).forEach(b=>b.classList.remove('on'))}
 function toggle(k){const d=D[k];if(!d.t){if(!lib.length){toast('Importe d\'abord des sons');return}load(k,lib[0].id)}init();ac.resume();d.el.paused?d.el.play():d.el.pause()}
 function step(k,n){const d=D[k];if(!lib.length)return;const w=d.t&&!d.el.paused,i=d.t?lib.indexOf(d.t):-1;load(k,lib[(i+n+lib.length)%lib.length].id);if(w)toggle(k)}
 for(const k in D){const d=D[k];d.cues=[];d.loop=null;d.el=new Audio();d.el.preload='auto';d.el.preservesPitch=true;
@@ -140,11 +155,12 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k,p=t.dataset
  else if(p=='pitch'){d.el.playbackRate=1+v/100}
  else if(ac){if(p=='vol')d.g.gain.value=v/100;else if(p=='fl')filt(d,v);else d[p].gain.value=v}
  if(t.nextElementSibling)t.nextElementSibling.textContent=v});
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-loop],[data-cue],[data-ld],[data-del],[data-step]');if(!t)return;const k=t.dataset.k,d=D[k];
- if(t.dataset.step){step(k,+t.dataset.step)}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-loop],[data-cue],[data-ld],[data-del],[data-step],[data-z],[data-nudge]');if(!t)return;const k=t.dataset.k,d=D[k];
+ if(t.dataset.z||t.dataset.nudge){zact(k,t)}
+ else if(t.dataset.step){step(k,+t.dataset.step)}
  else if(t.dataset.ld){load(t.dataset.ld,t.dataset.id);toast('→ Deck '+t.dataset.ld.toUpperCase())}
  else if(t.dataset.del){const i=lib.findIndex(x=>String(x.id)==t.dataset.del);await tx('readwrite',s=>s.delete(lib[i].id));URL.revokeObjectURL(lib[i].url);lib.splice(i,1);renderLib()}
- else if(t.dataset.loop!==undefined){const n=+t.dataset.loop,c=d.el.currentTime;d.loop=n?{s:c,e:c+n*60/$('#bpm'+k).value}:null;t.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',!!n&&b===t))}
+ else if(t.dataset.loop!==undefined){const n=+t.dataset.loop,c=sn(d,d.el.currentTime,k);d.loop=n?{s:c,e:c+n*60/$('#bpm'+k).value}:null;t.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',!!n&&b===t))}
  else{const i=+t.dataset.cue;if(d.cues[i]==null){d.cues[i]=d.el.currentTime;t.classList.add('on')}else d.el.currentTime=d.cues[i]}});
 document.addEventListener('dblclick',e=>{const t=e.target.closest('[data-cue]');if(t){D[t.dataset.k].cues[+t.dataset.cue]=null;t.classList.remove('on')}});
 document.addEventListener('keydown',e=>{if(e.target.type=='number')return;const x=$('#xf');
@@ -153,15 +169,16 @@ document.addEventListener('keydown',e=>{if(e.target.type=='number')return;const 
 const cv=$('#sp'),cx=cv.getContext('2d');
 function draw(){if(!an)return;const w=cv.width=cv.clientWidth,h=cv.height=80,u=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(u);cx.clearRect(0,0,w,h);const bw=w/u.length;
  u.forEach((v,i)=>{cx.fillStyle=`hsl(${180+i/u.length*160},100%,55%)`;cx.fillRect(i*bw,h-v/255*h,bw-1,v/255*h)})}
-async function peaks(t){if(t.pk)return t.pk;try{const b=await ac.decodeAudioData(await(await fetch(t.url)).arrayBuffer()),ch=b.getChannelData(0),N=800,s=Math.floor(ch.length/N),q=new Float32Array(N);
- for(let i=0;i<N;i++){let m=0;for(let j=i*s;j<(i+1)*s;j+=8){const v=Math.abs(ch[j]);if(v>m)m=v}q[i]=m}
- let mx=0;q.forEach(v=>{if(v>mx)mx=v});t.pk=q.map(v=>v/(mx||1));t.dur=b.duration}catch(e){t.pk=new Float32Array(800)}return t.pk}
+async function peaks(t){if(t.pk)return t.pk;try{const b=await ac.decodeAudioData(await(await fetch(t.url)).arrayBuffer()),ch=b.getChannelData(0),blk=Math.max(1,Math.floor(b.sampleRate/200)),M=Math.ceil(ch.length/blk),f=new Float32Array(M);let mx=0;
+ for(let i=0;i<M;i++){let m=0;const e=Math.min(ch.length,(i+1)*blk);for(let j=i*blk;j<e;j+=2){const v=Math.abs(ch[j]);if(v>m)m=v}f[i]=m;if(m>mx)mx=m}
+ for(let i=0;i<M;i++)f[i]/=(mx||1);t.fine=f;t.pps=b.sampleRate/blk;t.dur=b.duration;
+ const q=new Float32Array(800);for(let i=0;i<800;i++){let m=0;const a=Math.floor(i*M/800),e=Math.max(a+1,Math.floor((i+1)*M/800));for(let j=a;j<e;j++)if(f[j]>m)m=f[j];q[i]=m}t.pk=q}catch(e){t.pk=new Float32Array(800)}return t.pk}
 const cc=$('#cmp'),cg=cc.getContext('2d');let sep=true;
 function drawCmp(){const w=cc.width=cc.clientWidth,h=cc.height=180;cg.clearRect(0,0,w,h);
  const ks=Object.keys(D).filter(k=>k!='c'||!document.body.classList.contains('c-off')),mx=Math.max(1,...ks.map(k=>D[k].el.duration||(D[k].t&&D[k].t.dur)||0)),bh=sep?h/ks.length:h;
  ks.forEach((k,n)=>{const d=D[k];if(!d.pk||!d.t)return;const dur=d.el.duration||d.t.dur||1,W=w*dur/mx,mid=sep?bh*n+bh/2:h/2,bw=Math.max(1,W/d.pk.length);
   cg.fillStyle=d.c+(sep?'':'99');d.pk.forEach((v,i)=>cg.fillRect(i*W/d.pk.length,mid-v*bh/2,bw,Math.max(1,v*bh)));
-  cg.fillStyle='#fff';cg.fillRect(w*d.el.currentTime/mx,sep?bh*n:0,2,bh);cg.fillStyle=d.c;cg.font='bold 12px system-ui';cg.fillText('DECK '+d.n,6,(sep?bh*n:n*14)+14)})}
+  if(d.loop){cg.fillStyle='#ffffff40';cg.fillRect(w*d.loop.s/mx,sep?bh*n:0,w*(d.loop.e-d.loop.s)/mx,bh)}cg.fillStyle='#fff';cg.fillRect(w*d.el.currentTime/mx,sep?bh*n:0,2,bh);cg.fillStyle=d.c;cg.font='bold 12px system-ui';cg.fillText('DECK '+d.n,6,(sep?bh*n:n*14)+14)})}
 function fadeTo(target,sec){const x=$('#xf'),s=+x.value,t0=performance.now();(function f(){const p=Math.min(1,(performance.now()-t0)/(sec*1000));x.value=s+(target-s)*p;xv=x.value/100;xf();if(p<1)requestAnimationFrame(f)})()}
 function pick(k){const t=D[k].t,i=t?lib.indexOf(t):-1;let j=auto.shuffle&&lib.length>1?Math.floor(Math.random()*lib.length):(i+1)%lib.length;if(lib.length>1&&j===i)j=(j+1)%lib.length;return lib[j].id}
 function autoStep(){if(!auto.on||!lib.length)return;const d=D[auto.cur];
@@ -174,11 +191,41 @@ $('#fade').oninput=e=>{auto.fade=+e.target.value;$('#fv').textContent=auto.fade+
 $('#shuf').onchange=e=>{auto.shuffle=e.target.checked};
 $('#cmode').onclick=()=>{sep=!sep;$('#cmode').textContent=sep?'Superposer':'Séparer'};
 $('#c3').onclick=()=>{const off=document.body.classList.toggle('c-off');$('#c3').textContent=off?'＋ Deck C':'− Deck C';if(off)D.c.el.pause()};
+const ZS=[60,30,10,4,1.5,.5];let zi=2,zw=10,zdrag=null;
+const zoomHTML=k=>`<div class="zb${k=='c'?' dc':''}" style="--c:${D[k].c}"><div class="zh"><b>${D[k].n}</b>${[['cue','CUE'],['in','IN'],['out','OUT'],['half','½'],['dbl','×2'],['exit','EXIT'],['grid','GRILLE']].map(([z,l])=>`<button class="btn" data-z="${z}" data-k="${k}">${l}</button>`).join('')}<span class="nud">${[-.05,-.01,.01,.05].map(n=>`<button class="btn" data-nudge="${n}" data-k="${k}">${n>0?'+':''}${Math.round(n*1000)}</button>`).join('')}</span></div><canvas class="zc" data-k="${k}"></canvas></div>`;
+$('#zooms').innerHTML=Object.keys(D).map(zoomHTML).join('');
+function zoom(n){zi=Math.max(0,Math.min(ZS.length-1,zi+n));zw=ZS[zi];$('#zv').textContent=zw+' s'}
+document.querySelectorAll('[data-zm]').forEach(b=>b.onclick=()=>zoom(+b.dataset.zm));
+function sn(d,t,k){const b=60/$('#bpm'+k).value;return d.grid==null?t:d.grid+Math.round((t-d.grid)/b)*b}
+function zact(k,t){const d=D[k],el=d.el,z=t.dataset.z;if(!d.t)return;
+ if(t.dataset.nudge){el.currentTime=Math.max(0,el.currentTime+ +t.dataset.nudge);return}
+ if(z=='cue'){if(el.paused){d.cue=el.currentTime;toast('CUE '+d.cue.toFixed(3)+' s')}else{el.pause();el.currentTime=d.cue||0}}
+ else if(z=='in'){d.lin=sn(d,el.currentTime,k);d.loop=null;toast('IN '+d.lin.toFixed(3)+' s')}
+ else if(z=='out'){const o=sn(d,el.currentTime,k);if(d.lin!=null&&o>d.lin+.02){d.loop={s:d.lin,e:o};toast('Boucle '+(o-d.lin).toFixed(2)+' s')}else toast('Pose IN avant OUT')}
+ else if(z=='half'&&d.loop)d.loop.e=d.loop.s+(d.loop.e-d.loop.s)/2
+ else if(z=='dbl'&&d.loop)d.loop.e=Math.min(el.duration||1e9,d.loop.s+(d.loop.e-d.loop.s)*2)
+ else if(z=='exit'){d.loop=null;d.lin=null}
+ else if(z=='grid'){d.grid=el.currentTime;toast('Grille calée ici')}}
+function loopCheck(){for(const k in D){const d=D[k];if(d.loop&&!d.el.paused&&d.el.currentTime>=d.loop.e)d.el.currentTime=d.loop.s}}
+setInterval(loopCheck,5);
+function drawZoom(){document.querySelectorAll('.zc').forEach(c=>{if(!c.offsetParent)return;const d=D[c.dataset.k],w=c.width=c.clientWidth,h=c.height=96,g=c.getContext('2d'),t=d.t;g.clearRect(0,0,w,h);
+ if(!t||!t.fine){g.fillStyle='#8d94b8';g.font='12px system-ui';g.fillText(t?'Analyse de la courbe…':'Charge un son sur ce deck',10,22);return}
+ const now=d.el.currentTime,pps=t.pps,s0=now-zw/2,px=w/zw,bt=60/$('#bpm'+c.dataset.k).value;
+ if(d.grid!=null&&bt*px>6){g.fillStyle='#ffffff26';for(let b=Math.ceil((s0-d.grid)/bt);d.grid+b*bt<s0+zw;b++)g.fillRect((d.grid+b*bt-s0)*px,0,b%4?1:2,h)}
+ if(d.loop){g.fillStyle=d.c+'33';g.fillRect((d.loop.s-s0)*px,0,(d.loop.e-d.loop.s)*px,h);g.fillStyle=d.c;g.fillRect((d.loop.s-s0)*px,0,2,h);g.fillRect((d.loop.e-s0)*px-2,0,2,h)}
+ const bw=px/pps,step=Math.max(1,Math.floor(bw)),n=Math.max(1,Math.ceil(pps/px*step));g.fillStyle=d.c;
+ for(let x=0;x<w;x+=step){const i0=Math.floor((s0+x/px)*pps);let m=0;for(let j=0;j<n;j++){const v=t.fine[i0+j];if(v>m)m=v}const v=Math.max(1,m*h*.46);g.fillRect(x,h/2-v,Math.max(1,step-(bw>3?1:0)),v*2)}
+ if(d.cue!=null){g.fillStyle='#ffd400';g.fillRect((d.cue-s0)*px,0,2,h)}
+ g.fillStyle='#fff';g.fillRect(w/2-1,0,2,h)})}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.zc');if(!c)return;const d=D[c.dataset.k];if(!d.t)return;zdrag={k:c.dataset.k,x:e.clientX,t:d.el.currentTime,w:c.clientWidth};try{c.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!zdrag)return;const d=D[zdrag.k];d.el.currentTime=Math.max(0,Math.min(d.el.duration||1e9,zdrag.t-(e.clientX-zdrag.x)/zdrag.w*zw))});
+document.addEventListener('pointerup',()=>{zdrag=null});
+document.addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('.zc')){e.preventDefault();zoom(e.deltaY>0?-1:1)}},{passive:false});
 function fillR(t){t.style.setProperty('--p',(t.value-t.min)/(t.max-t.min)*100+'%')}
 document.querySelectorAll('input[type=range]').forEach(fillR);
 $('#fold').onclick=()=>{const ds=[...document.querySelectorAll('details.sec')],o=ds.some(x=>x.open);ds.forEach(x=>x.open=!o);$('#fold').classList.toggle('closed',o)};
 let fr=0;(function tick(){requestAnimationFrame(tick);try{for(const k in D){const d=D[k],el=d.el;if(d.loop&&el.currentTime>=d.loop.e)el.currentTime=d.loop.s;
- const pr=el.duration?el.currentTime/el.duration:0,sk=$('#k'+k);sk.value=pr*1000;fillR(sk);$('#d'+k).style.setProperty('--pr',pr*100+'%');$('#m'+k).textContent=fmt(el.currentTime)+' / '+fmt(el.duration)}if(cv.offsetParent)draw();if(!(fr++%3)&&cc.offsetParent)drawCmp();autoStep()}catch(e){}})();
+ const pr=el.duration?el.currentTime/el.duration:0,sk=$('#k'+k);sk.value=pr*1000;fillR(sk);$('#d'+k).style.setProperty('--pr',pr*100+'%');$('#m'+k).textContent=fmt(el.currentTime)+' / '+fmt(el.duration)}if(cv.offsetParent)draw();if(!(fr++%3)&&cc.offsetParent)drawCmp();autoStep();drawZoom()}catch(e){}})();
 loadLib();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('offline',()=>toast('Hors-ligne — tout fonctionne ✔'));addEventListener('online',()=>toast('Connexion rétablie'));
